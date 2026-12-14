@@ -152,3 +152,12 @@ test("verifyChallenge throws error for unsupported method", async () => {
     )
   ).rejects.toThrow("Unsupported PKCE challenge method: invalid");
 });
+
+test("verifyChallenge returns false for same-length single-character mismatch", async () => {
+  const challengePair = await pkceChallenge();
+  const last = challengePair.code_challenge.slice(-1);
+  const flipped = challengePair.code_challenge.slice(0, -1) + (last === "a" ? "b" : "a");
+  expect(
+    await verifyChallenge(challengePair.code_verifier, flipped)
+  ).toBe(false);
+});

@@ -14,6 +14,21 @@ crypto =
 /** PKCE challenge method types */
 export type PKCEChallengeMethod = "S256" | "plain";
 
+const textEncoder = new TextEncoder();
+
+function constantTimeEqual(a: string, b: string): boolean {
+  const lenA = a.length;
+  const lenB = b.length;
+  const maxLen = Math.max(lenA, lenB);
+  let diff = lenA ^ lenB;
+  for (let i = 0; i < maxLen; i++) {
+    const codeA = i < lenA ? a.charCodeAt(i) : 0;
+    const codeB = i < lenB ? b.charCodeAt(i) : 0;
+    diff |= codeA ^ codeB;
+  }
+  return diff === 0;
+}
+
 /**
  * Creates an array of length `size` of random bytes
  * @param size
@@ -73,7 +88,7 @@ export async function generateChallenge(
 
   const buffer = await (
     await crypto
-  ).subtle.digest("SHA-256", new TextEncoder().encode(code_verifier));
+  ).subtle.digest("SHA-256", textEncoder.encode(code_verifier));
 
   return base64urlEncode(buffer);
 }
@@ -122,5 +137,5 @@ export async function verifyChallenge(
   method: PKCEChallengeMethod = "S256",
 ) {
   const actualChallenge = await generateChallenge(code_verifier, method);
-  return actualChallenge === expectedChallenge;
+  return constantTimeEqual(actualChallenge, expectedChallenge);
 }
