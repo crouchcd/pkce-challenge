@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.0.2](https://github.com/crouchcd/pkce-challenge/releases/tag/6.0.2) - 2026-12-19
+
+## What's Changed
+
+- Compare challenges in constant time in `verifyChallenge` and reuse a single `TextEncoder` by @ceccec in https://github.com/crouchcd/pkce-challenge/pull/53
+
+## New Contributors
+
+- @ceccec made their first contribution in https://github.com/crouchcd/pkce-challenge/pull/53
+
+**Full Changelog**: https://github.com/crouchcd/pkce-challenge/compare/6.0.1...6.0.2
+
 ## [6.0.1](https://github.com/crouchcd/pkce-challenge/releases/tag/6.0.1) - 2026-11-17
 
 ## What's Changed
